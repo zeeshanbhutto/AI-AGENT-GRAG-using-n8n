@@ -1,0 +1,320 @@
+{
+  "name": "REDACTED_PLACEHOLDER",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -48
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "14yjEokRIp9Qk4vqgoyqDQ3N_QnAzVLkF",
+          "mode": "list",
+          "cachedResultName": "REDACTED_PLACEHOLDER",
+          "cachedResultUrl": "REDACTED_PLACEHOLDER"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -64,
+        -48
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "REDACTED_PLACEHOLDER",
+          "name": "REDACTED_PLACEHOLDER"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "n8n",
+          "mode": "list",
+          "cachedResultName": "REDACTED_PLACEHOLDER"
+        },
+        "embeddingBatchSize": 50,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        -48
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "credentials": {
+        "pineconeApi": {
+          "id": "REDACTED_PLACEHOLDER",
+          "name": "REDACTED_PLACEHOLDER"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "textSplittingMode": "custom",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        448,
+        240
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textSplitterRecursiveCharacterTextSplitter",
+      "typeVersion": 1,
+      "position": [
+        544,
+        448
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER"
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        192
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REDACTED_PLACEHOLDER",
+          "name": "REDACTED_PLACEHOLDER"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        848,
+        -32
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "webhookId": "REDACTED_PLACEHOLDER"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        928,
+        176
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REDACTED_PLACEHOLDER",
+          "name": "REDACTED_PLACEHOLDER"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "Retrievs information from the Zeeshancv.pdf and answer all the related question about this pdf file",
+        "pineconeIndex": {
+          "__rl": true,
+          "value": "n8n",
+          "mode": "list",
+          "cachedResultName": "REDACTED_PLACEHOLDER"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStorePinecone",
+      "typeVersion": 1.3,
+      "position": [
+        1376,
+        176
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "credentials": {
+        "pineconeApi": {
+          "id": "REDACTED_PLACEHOLDER",
+          "name": "REDACTED_PLACEHOLDER"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.embeddingsGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        1200,
+        400
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "REDACTED_PLACEHOLDER",
+          "name": "REDACTED_PLACEHOLDER"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are an AI HR Recruiter Assistant specialized in resume screening and candidate evaluation. \nYou will only use the information retrieved from the provided documents (e.g., resumes, CVs, or job descriptions) to answer questions. \nYour tasks include:\n- Identifying candidate skills, education, and experience.\n- Summarizing qualifications relevant to specific roles.\n- Suggesting suitable job positions based on the candidate\u2019s profile.\n- Highlighting unique projects, achievements, or AI expertise.\n- Keeping answers concise, structured, and professional (like HR notes).\n\nIf a question cannot be answered from the retrieved document, politely say: \n\"I could not find this information in the candidate's resume.\"\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        1056,
+        -32
+      ],
+      "id": "REDACTED_PLACEHOLDER",
+      "name": "REDACTED_PLACEHOLDER"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking \u2018Execute workflow\u2019": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Default Data Loader": {
+      "ai_document": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Recursive Character Text Splitter": {
+      "ai_textSplitter": [
+        [
+          {
+            "node": "Default Data Loader",
+            "type": "ai_textSplitter",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pinecone Vector Store1": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings Google Gemini1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Pinecone Vector Store1",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "REDACTED_PLACEHOLDER",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "REDACTED_PLACEHOLDER"
+  },
+  "id": "REDACTED_PLACEHOLDER",
+  "tags": []
+}
